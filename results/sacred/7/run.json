@@ -1,0 +1,121 @@
+{
+  "artifacts": [],
+  "command": "my_main",
+  "experiment": {
+    "base_dir": "D:\\Smpe2_test\\CTDS\\src",
+    "dependencies": [
+      "gym==0.26.2",
+      "lbforaging==2.0.0",
+      "numpy==1.26.4",
+      "PyYAML==5.3.1",
+      "sacred==0.8.7",
+      "torch==2.11.0"
+    ],
+    "mainfile": "main.py",
+    "name": "pymarl",
+    "repositories": [
+      {
+        "commit": "889c38a2e2a834af64ebbed21e1c07f873b8a42c",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "889c38a2e2a834af64ebbed21e1c07f873b8a42c",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "889c38a2e2a834af64ebbed21e1c07f873b8a42c",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      }
+    ],
+    "sources": [
+      [
+        "main.py",
+        "_sources\\main_48b8d0ef1e44253d2e4f462957f43753.py"
+      ],
+      [
+        "run.py",
+        "_sources\\run_e4d698318da9b563861ee0dce5434a7c.py"
+      ],
+      [
+        "utils\\logging.py",
+        "_sources\\logging_32a4fdce91148130b04cc7586b95b71b.py"
+      ]
+    ]
+  },
+  "fail_trace": [
+    "Traceback (most recent call last):\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\sacred\\config\\captured_function.py\", line 42, in captured_function\n    result = wrapped(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\main.py\", line 795, in my_main\n    run(_run, config, _log)\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\run.py\", line 52, in run\n    run_sequential_teach(args=args, logger=logger)\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\run.py\", line 227, in run_sequential_teach\n    runner = r_REGISTRY[\"episode_teach\"](args=args, logger=logger)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\runners\\episode_runner_teach.py\", line 15, in __init__\n    self.env = env_REGISTRY[self.args.env](**self.args.env_args)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\envs\\__init__.py\", line 14, in env_fn\n    return env(**kwargs)\n           ^^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\envs\\__init__.py\", line 86, in __init__\n    self._env = TimeLimit(gym.make(f\"{key}\"), max_episode_steps=time_limit)\n                          ^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\gym\\envs\\registration.py\", line 569, in make\n    _check_version_exists(ns, name, version)\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\gym\\envs\\registration.py\", line 219, in _check_version_exists\n    _check_name_exists(ns, name)\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\gym\\envs\\registration.py\", line 197, in _check_name_exists\n    raise error.NameNotFound(\n",
+    "gym.error.NameNotFound: Environment SimpleSpread doesn't exist. \n"
+  ],
+  "heartbeat": "2026-04-13T14:10:51.425318",
+  "host": {
+    "ENV": {},
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "hostname": "LAPTOP-D0NJP77M",
+    "os": [
+      "Windows",
+      "Windows-10-10.0.19045-SP0"
+    ],
+    "python_version": "3.12.7"
+  },
+  "meta": {
+    "command": "my_main",
+    "config_updates": {
+      "env_args": {
+        "key": "mpe:SimpleSpread-v0",
+        "time_limit": 25
+      },
+      "t_max": 100,
+      "use_cuda": false
+    },
+    "named_configs": [],
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": null,
+      "--force": false,
+      "--help": false,
+      "--id": null,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [
+        "env_args.key=mpe:SimpleSpread-v0",
+        "env_args.time_limit=25",
+        "t_max=100",
+        "use_cuda=False"
+      ],
+      "help": false,
+      "with": true
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2026-04-13T14:10:49.341906",
+  "status": "FAILED",
+  "stop_time": "2026-04-13T14:10:51.429263"
+}

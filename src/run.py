@@ -34,7 +34,8 @@ def run(_run, _config, _log):
     _log.info("\n\n" + experiment_params + "\n")
 
     # configure tensorboard logger
-    unique_token = "{}_{}_{}".format(args.name, args.env_args['map_name'],datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
+    map_name = args.env_args.get('map_name', args.env_args.get('key', 'default')).replace(':', '_')
+    unique_token = "{}_{}_{}".format(args.name, map_name, datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
     args.unique_token = unique_token
     if args.use_tensorboard:
         tb_logs_direc = os.path.join(dirname(dirname(abspath(__file__))), "results", "tb_logs")
@@ -65,7 +66,7 @@ def run(_run, _config, _log):
     print("Exiting script")
 
     # Making sure framework really exits
-    os._exit(os.EX_OK)
+    os._exit(0)
 
 
 def evaluate_sequential(args, runner):
@@ -88,7 +89,7 @@ def run_sequential(args, logger):
     args.n_agents = env_info["n_agents"]
     args.n_actions = env_info["n_actions"]
     args.state_shape = env_info["state_shape"]
-    args.unit_dim = env_info["unit_dim"]
+    args.unit_dim = env_info.get("unit_dim", env_info["obs_shape"])
     # Default/Base scheme
     scheme = {
         "state": {"vshape": env_info["state_shape"]},
@@ -229,7 +230,7 @@ def run_sequential_teach(args, logger):
     args.n_agents = env_info["n_agents"]
     args.n_actions = env_info["n_actions"]
     args.state_shape = env_info["state_shape"]
-    args.unit_dim = env_info["unit_dim"]
+    args.unit_dim = env_info.get("unit_dim", env_info["obs_shape"])
     # Default/Base scheme
     scheme = {
         "state": {"vshape": env_info["state_shape"]},

@@ -1,0 +1,116 @@
+{
+  "artifacts": [],
+  "command": "my_main",
+  "experiment": {
+    "base_dir": "D:\\Smpe2_test\\CTDS\\src",
+    "dependencies": [
+      "numpy==1.26.4",
+      "PyYAML==5.3.1",
+      "sacred==0.8.7",
+      "torch==2.11.0"
+    ],
+    "mainfile": "main.py",
+    "name": "pymarl",
+    "repositories": [
+      {
+        "commit": "889c38a2e2a834af64ebbed21e1c07f873b8a42c",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "889c38a2e2a834af64ebbed21e1c07f873b8a42c",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "889c38a2e2a834af64ebbed21e1c07f873b8a42c",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      }
+    ],
+    "sources": [
+      [
+        "main.py",
+        "_sources\\main_be48c57faf37499683f0752ce5acc7ec.py"
+      ],
+      [
+        "run.py",
+        "_sources\\run_ebe72dc6dbc6f4fde6d0bf0ec848470b.py"
+      ],
+      [
+        "utils\\logging.py",
+        "_sources\\logging_32a4fdce91148130b04cc7586b95b71b.py"
+      ]
+    ]
+  },
+  "fail_trace": [
+    "Traceback (most recent call last):\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\sacred\\config\\captured_function.py\", line 42, in captured_function\n    result = wrapped(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\main.py\", line 36, in my_main\n    run(_run, config, _log)\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\run.py\", line 42, in run\n    logger.setup_tb(tb_exp_direc)\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\utils\\logging.py\", line 19, in setup_tb\n    configure(directory_name)\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\tensorboard_logger\\tensorboard_logger.py\", line 296, in configure\n    _default_logger = Logger(logdir, flush_secs=flush_secs)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\tensorboard_logger\\tensorboard_logger.py\", line 46, in __init__\n    os.makedirs(self.logdir)\n",
+    "  File \"<frozen os>\", line 225, in makedirs\n",
+    "NotADirectoryError: [WinError 267] \u76ee\u5f55\u540d\u79f0\u65e0\u6548\u3002: 'D:\\\\Smpe2_test\\\\CTDS\\\\results\\\\tb_logs\\\\qmix_mpe:SimpleSpread-v0_2026-04-13_21-55-53'\n"
+  ],
+  "heartbeat": "2026-04-13T13:55:55.449915",
+  "host": {
+    "ENV": {},
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "hostname": "LAPTOP-D0NJP77M",
+    "os": [
+      "Windows",
+      "Windows-10-10.0.19045-SP0"
+    ],
+    "python_version": "3.12.7"
+  },
+  "meta": {
+    "command": "my_main",
+    "config_updates": {
+      "env_args": {
+        "key": "mpe:SimpleSpread-v0",
+        "time_limit": 25
+      },
+      "t_max": 100,
+      "use_cuda": false
+    },
+    "named_configs": [],
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": null,
+      "--force": false,
+      "--help": false,
+      "--id": null,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [
+        "env_args.key=mpe:SimpleSpread-v0",
+        "env_args.time_limit=25",
+        "t_max=100",
+        "use_cuda=False"
+      ],
+      "help": false,
+      "with": true
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2026-04-13T13:55:53.219589",
+  "status": "FAILED",
+  "stop_time": "2026-04-13T13:55:55.451915"
+}
