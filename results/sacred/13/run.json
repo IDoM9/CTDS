@@ -1,0 +1,97 @@
+{
+  "artifacts": [],
+  "command": "my_main",
+  "experiment": {
+    "base_dir": "D:\\Smpe2_test\\CTDS\\src",
+    "dependencies": [
+      "gym==0.21.0",
+      "lbforaging==1.1.1",
+      "mpe==0.0.1",
+      "munch==2.5.0",
+      "numpy==1.23.2",
+      "sacred==0.8.2",
+      "torch==1.12.1+cpu"
+    ],
+    "mainfile": "main.py",
+    "name": "pymarl",
+    "repositories": [
+      {
+        "commit": "4f4176efa994a77e8a7de6ba9e574f9c6fa357b7",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "4f4176efa994a77e8a7de6ba9e574f9c6fa357b7",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "4f4176efa994a77e8a7de6ba9e574f9c6fa357b7",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      }
+    ],
+    "sources": [
+      [
+        "main.py",
+        "_sources\\main_85a4feb77a5461b6b92ec18da504d539.py"
+      ],
+      [
+        "run.py",
+        "_sources\\run_39618bf37d74d0543e463240234f7436.py"
+      ],
+      [
+        "utils\\logging.py",
+        "_sources\\logging_32a4fdce91148130b04cc7586b95b71b.py"
+      ]
+    ]
+  },
+  "heartbeat": "2026-04-15T01:21:08.230778",
+  "host": {
+    "ENV": {},
+    "cpu": "Unknown",
+    "hostname": "LAPTOP-D0NJP77M",
+    "os": [
+      "Windows",
+      "Windows-10-10.0.19045-SP0"
+    ],
+    "python_version": "3.9.25"
+  },
+  "meta": {
+    "command": "my_main",
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": null,
+      "--force": false,
+      "--help": false,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [
+        "env_args.key=SimpleSpread-v0",
+        "env_args.time_limit=50",
+        "t_max=10000",
+        "use_cuda=False"
+      ],
+      "help": false,
+      "with": true
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2026-04-15T01:19:48.130077",
+  "status": "RUNNING"
+}

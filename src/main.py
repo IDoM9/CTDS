@@ -780,7 +780,7 @@ except Exception:
     pass
 
 os.environ["SC2PATH"]='~/pymarl/3rdparty/StarCraftII/'
-SETTINGS['CAPTURE_MODE'] = "fd" # set to "no" if you want to see stdout/stderr in console
+SETTINGS['CAPTURE_MODE'] = "no" # set to "no" if you want to see stdout/stderr in console
 logger = get_logger()
 
 ex = Experiment("pymarl")
