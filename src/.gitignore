@@ -1,2 +1,5 @@
-tb_logs/
 results/
+saves/
+*.pth
+*.th
+__pycache__/
