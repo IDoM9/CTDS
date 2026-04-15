@@ -10,777 +10,25 @@ import sys
 import torch as th
 from utils.logging import get_logger
 import yaml
-
 import traceback
 import sacred.utils
+
+# 解决 Windows 下的 Sacred 堆栈过滤崩溃问题
 sacred.utils.print_filtered_stacktrace = traceback.print_exc
 
 from run import run
 
-import sys
+# 设置文件路径
 _current_dir = os.path.dirname(os.path.abspath(__file__))
-# Map paths to the internal physical environment source codes
+
+# 核心：物理隔离环境路径注入
 sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "envs_src")))
 sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "envs_src/mpe")))
 sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "envs_src/lbforaging")))
-# Note: RWARE is loaded directly from the 'smpe_env' conda pip installation.
 
-try:
-    import mpe
-except Exception as e:
-    print(f"FAILED TO IMPORT MPE: {e}")
-
-try:
-    import lbforaging
-except Exception as e:
-    print(f"FAILED TO IMPORT LBF: {e}")
-
-from gym.envs.registration import register
-
-
-register(
-    id="Foraging-8x8-5p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 5,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 1,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-11x11-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 2,
-        "sight": 11,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-15x15-3p-4f-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 4,
-        "sight": 15,
-        "max_episode_steps": 50,
-        "force_coop": False,
-    },
-)
-
-register(
-    id="Foraging-15x15-3p-4f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 4,
-        "sight": 15,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8s-25x25-8p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 8,
-        "max_player_level": 3,
-        "field_size": (25, 25),
-        "max_food": 5,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-5s-25x25-8p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 8,
-        "max_player_level": 3,
-        "field_size": (25, 25),
-        "max_food": 5,
-        "sight": 5,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7s-50x50-8p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 8,
-        "max_player_level": 3,
-        "field_size": (50, 50),
-        "max_food": 5,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-30x30-7p-4f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 7,
-        "max_player_level": 3,
-        "field_size": (30, 30),
-        "max_food": 4,
-        "sight": 30,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7s-30x30-7p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 7,
-        "max_player_level": 3,
-        "field_size": (30, 30),
-        "max_food": 5,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7s-30x30-7p-4f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 7,
-        "max_player_level": 3,
-        "field_size": (30, 30),
-        "max_food": 4,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-4s-30x30-8p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 8,
-        "max_player_level": 3,
-        "field_size": (30, 30),
-        "max_food": 5,
-        "sight": 4,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7s-15x15-5p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 5,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 3,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-11x11-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 2,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-4s-11x11-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 2,
-        "sight": 4,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-9x9-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (9, 9),
-        "max_food": 2,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-9x9-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (9, 9),
-        "max_food": 2,
-        "sight": 9,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-8x8-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 2,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8x8-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 2,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-6x6-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (6, 6),
-        "max_food": 2,
-        "sight": 6,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-15x15-3p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 5,
-        "sight": 15,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-15x15-3p-5f-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 5,
-        "sight": 15,
-        "max_episode_steps": 50,
-        "force_coop": False,
-    },
-)
-
-register(
-    id="Foraging-6x6-3p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (6, 6),
-        "max_food": 1,
-        "sight": 6,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7x7-3p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (7, 7),
-        "max_food": 1,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7x7-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (7, 7),
-        "max_food": 2,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-7x7-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (7, 7),
-        "max_food": 2,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8x8-4p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 2,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8x8-4p-2f-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 2,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": False,
-    },
-)
-
-register(
-    id="Foraging-8x8-4p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 1,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-5x5-3p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (5, 5),
-        "max_food": 2,
-        "sight": 5,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-5x5-3p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (5, 5),
-        "max_food": 1,
-        "sight": 5,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8x8-6p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 6,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 1,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-15x15-3p-5f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 5,
-        "sight": 15,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-15x15-3p-4f-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (15, 15),
-        "max_food": 4,
-        "sight": 15,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8x8-2p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 2,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 2,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-
-register(
-    id="Foraging-10x10-4p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (10, 10),
-        "max_food": 1,
-        "sight": 10,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7x7-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (7, 7),
-        "max_food": 3,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-
-register(
-    id="Foraging-9x9-4p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (9, 9),
-        "max_food": 2,
-        "sight": 9,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-7s-20x20-5p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 5,
-        "max_player_level": 3,
-        "field_size": (20, 20),
-        "max_food": 3,
-        "sight": 7,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-5s-20x20-5p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 5,
-        "max_player_level": 3,
-        "field_size": (20, 20),
-        "max_food": 3,
-        "sight": 5,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-11x11-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 3,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-4s-11x11-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 3,
-        "sight": 4,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-13x13-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 3,
-        "sight": 13,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-11x11-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (11, 11),
-        "max_food": 3,
-        "sight": 11,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-9x9-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (9, 9),
-        "max_food": 3,
-        "sight": 9,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-5x5-4p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 4,
-        "max_player_level": 3,
-        "field_size": (5, 5),
-        "max_food": 3,
-        "sight": 5,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-10x10-3p-3f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (10, 10),
-        "max_food": 3,
-        "sight": 10,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-12x12-2p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 2,
-        "max_player_level": 3,
-        "field_size": (12, 12),
-        "max_food": 2,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-6s-12x12-2p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 2,
-        "max_player_level": 3,
-        "field_size": (12, 12),
-        "max_food": 2,
-        "sight": 6,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-12x12-2p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 2,
-        "max_player_level": 3,
-        "field_size": (12, 12),
-        "max_food": 2,
-        "sight": 12,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-8x8-2p-2f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 2,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 2,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-
-register(
-    id="Foraging-8x8-3p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (8, 8),
-        "max_food": 1,
-        "sight": 8,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-register(
-    id="Foraging-2s-5x5-3p-1f-coop-v2",
-    entry_point="lbforaging.foraging:ForagingEnv",
-    kwargs={
-        "players": 3,
-        "max_player_level": 3,
-        "field_size": (5, 5),
-        "max_food": 1,
-        "sight": 2,
-        "max_episode_steps": 50,
-        "force_coop": True,
-    },
-)
-
-try:
-    import mpe
-except Exception:
-    pass
-
-try:
-    import lbforaging
-except Exception:
-    pass
-
-os.environ["SC2PATH"]='~/pymarl/3rdparty/StarCraftII/'
-SETTINGS['CAPTURE_MODE'] = "no" # set to "no" if you want to see stdout/stderr in console
+# 基础框架配置
+os.environ["SC2PATH"] = '~/pymarl/3rdparty/StarCraftII/'
+SETTINGS['CAPTURE_MODE'] = "no" # Windows 环境必须设置为 "no"
 logger = get_logger()
 
 ex = Experiment("pymarl")
@@ -789,35 +37,41 @@ ex.captured_out_filter = apply_backspaces_and_linefeeds
 
 results_path = os.path.join(dirname(dirname(abspath(__file__))), "results")
 
-
 @ex.main
-def my_main(_run, _config, _log):
-    # Setting the random seed throughout the modules
+def main(_run, _config, _log):
+    # 构建配置副本并初始化随机种子
     config = config_copy(_config)
     np.random.seed(config["seed"])
     th.manual_seed(config["seed"])
     config['env_args']['seed'] = config["seed"]
 
-    # run the framework
+    # 启动训练流程
     run(_run, config, _log)
-
 
 def _get_config(params, arg_name, subfolder):
     config_name = None
+    # 兼容 --env-config 和 --env_config
+    possible_args = [arg_name, arg_name.replace("-", "_")]
+    
+    # 查找并提取配置文件名
     for _i, _v in enumerate(params):
-        if _v.split("=")[0] == arg_name:
+        if _v.split("=")[0] in possible_args:
             config_name = _v.split("=")[1]
             del params[_i]
             break
 
     if config_name is not None:
-        with open(os.path.join(os.path.dirname(__file__), "config", subfolder, "{}.yaml".format(config_name)), "r") as f:
+        path = os.path.join(os.path.dirname(__file__), "config", subfolder, f"{config_name}.yaml")
+        if not os.path.exists(path):
+            raise FileNotFoundError(f"找不到配置文件: {path}")
+        with open(path, "r") as f:
             try:
-                config_dict = yaml.load(f)
+                # 使用安全加载，消除 DeprecationWarning
+                config_dict = yaml.safe_load(f)
             except yaml.YAMLError as exc:
-                assert False, "{}.yaml error: {}".format(config_name, exc)
+                assert False, f"{config_name}.yaml error: {exc}"
         return config_dict
-
+    return {} # 找不到则返回空字典，防止 NoneType 崩溃
 
 def recursive_dict_update(d, u):
     for k, v in u.items():
@@ -827,7 +81,6 @@ def recursive_dict_update(d, u):
             d[k] = v
     return d
 
-
 def config_copy(config):
     if isinstance(config, dict):
         return {k: config_copy(v) for k, v in config.items()}
@@ -836,31 +89,29 @@ def config_copy(config):
     else:
         return deepcopy(config)
 
-
 if __name__ == '__main__':
     params = deepcopy(sys.argv)
 
-    # Get the defaults from default.yaml
+    # 1. 加载默认配置
     with open(os.path.join(os.path.dirname(__file__), "config", "default.yaml"), "r") as f:
-        try:
-            config_dict = yaml.load(f)
-        except yaml.YAMLError as exc:
-            assert False, "default.yaml error: {}".format(exc)
+        config_dict = yaml.safe_load(f)
 
-    # Load algorithm and env base configs
+    # 2. 依次加载环境配置和算法配置项
+    # 先处理环境参数，后处理算法参数
     env_config = _get_config(params, "--env-config", "envs")
     alg_config = _get_config(params, "--config", "algs")
-    # config_dict = {**config_dict, **env_config, **alg_config}
+    
+    # 3. 递归合并配置字典，解决 NoneType 报错
     config_dict = recursive_dict_update(config_dict, env_config)
     config_dict = recursive_dict_update(config_dict, alg_config)
 
-    # now add all the config to sacred
+    # 4. 注册到 Sacred
     ex.add_config(config_dict)
 
-    # Save to disk by default for sacred
-    logger.info("Saving to FileStorageObserver in results/sacred.")
+    # 5. 设置文件观察者（保存实验结果）
+    logger.info("Initializing FileStorageObserver in results/sacred")
     file_obs_path = os.path.join(results_path, "sacred")
     ex.observers.append(FileStorageObserver.create(file_obs_path))
 
+    # 6. 正式启动 Sacred 命令解析
     ex.run_commandline(params)
-

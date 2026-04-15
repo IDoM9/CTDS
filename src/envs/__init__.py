@@ -10,6 +10,12 @@ from gym.spaces import flatdim
 import numpy as np
 from gym.wrappers import TimeLimit as GymTimeLimit
 
+from .smpe_env_bootstrap import bootstrap_smpe_envs
+
+
+bootstrap_smpe_envs()
+
+
 def env_fn(env, **kwargs) -> MultiAgentEnv:
     return env(**kwargs)
 
