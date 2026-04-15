@@ -19,11 +19,11 @@ from run import run
 
 import sys
 _current_dir = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "../../smpe/src")))
-sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "../../smpe")))
-sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "../../smpe/src/mpe")))
-sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "../../smpe/src/lbforaging")))
-sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "../../smpe/src/rware")))
+# Map paths to the internal physical environment source codes
+sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "envs_src")))
+sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "envs_src/mpe")))
+sys.path.insert(0, os.path.abspath(os.path.join(_current_dir, "envs_src/lbforaging")))
+# Note: RWARE is loaded directly from the 'smpe_env' conda pip installation.
 
 try:
     import mpe

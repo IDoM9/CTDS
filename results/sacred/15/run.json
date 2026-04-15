@@ -1,0 +1,119 @@
+{
+  "artifacts": [],
+  "command": "my_main",
+  "experiment": {
+    "base_dir": "D:\\Smpe2_test\\CTDS\\src",
+    "dependencies": [
+      "gym==0.26.2",
+      "lbforaging==2.0.0",
+      "numpy==1.26.4",
+      "PyYAML==5.3.1",
+      "sacred==0.8.7",
+      "torch==2.11.0"
+    ],
+    "mainfile": "main.py",
+    "name": "pymarl",
+    "repositories": [
+      {
+        "commit": "7748d439bfdef369705d1a104e25d0ed72786ede",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "7748d439bfdef369705d1a104e25d0ed72786ede",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      },
+      {
+        "commit": "7748d439bfdef369705d1a104e25d0ed72786ede",
+        "dirty": true,
+        "url": "https://github.com/IDoM9/CTDS.git"
+      }
+    ],
+    "sources": [
+      [
+        "main.py",
+        "_sources\\main_7fd5d569dd42493dc3b79e3d492ba073.py"
+      ],
+      [
+        "run.py",
+        "_sources\\run_39618bf37d74d0543e463240234f7436.py"
+      ],
+      [
+        "utils\\logging.py",
+        "_sources\\logging_32a4fdce91148130b04cc7586b95b71b.py"
+      ]
+    ]
+  },
+  "fail_trace": [
+    "Traceback (most recent call last):\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\sacred\\config\\captured_function.py\", line 42, in captured_function\n    result = wrapped(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\main.py\", line 802, in my_main\n    run(_run, config, _log)\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\run.py\", line 52, in run\n    run_sequential_teach(args=args, logger=logger)\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\run.py\", line 317, in run_sequential_teach\n    episode_batch = runner.run()\n                    ^^^^^^^^^^^^\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\runners\\episode_runner_teach.py\", line 51, in run\n    self.reset()\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\runners\\episode_runner_teach.py\", line 47, in reset\n    self.env.reset()\n",
+    "  File \"D:\\Smpe2_test\\CTDS\\src\\envs\\__init__.py\", line 176, in reset\n    self._obs = self._env.reset()\n                ^^^^^^^^^^^^^^^^^\n",
+    "  File \"D:\\anaconda\\Lib\\site-packages\\gym\\core.py\", line 379, in reset\n    obs, info = self.env.reset(**kwargs)\n    ^^^^^^^^^\n",
+    "ValueError: too many values to unpack (expected 2)\n"
+  ],
+  "heartbeat": "2026-04-15T01:44:39.026694",
+  "host": {
+    "ENV": {},
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "hostname": "LAPTOP-D0NJP77M",
+    "os": [
+      "Windows",
+      "Windows-10-10.0.19045-SP0"
+    ],
+    "python_version": "3.12.7"
+  },
+  "meta": {
+    "command": "my_main",
+    "config_updates": {
+      "env_args": {
+        "key": "SimpleSpread-v0",
+        "time_limit": 50
+      },
+      "t_max": 1000,
+      "use_cuda": false
+    },
+    "named_configs": [],
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": null,
+      "--force": false,
+      "--help": false,
+      "--id": null,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [
+        "env_args.key=SimpleSpread-v0",
+        "env_args.time_limit=50",
+        "t_max=1000",
+        "use_cuda=False"
+      ],
+      "help": false,
+      "with": true
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2026-04-15T01:44:36.416592",
+  "status": "FAILED",
+  "stop_time": "2026-04-15T01:44:39.028520"
+}
